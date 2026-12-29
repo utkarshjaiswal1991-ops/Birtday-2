@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Pallavi! ✨ A Doraemon Surprise</title>
+  <meta name="description" content="A magical, cinematic, interactive Doraemon-themed birthday surprise dedicated to Pallavi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&family=Quicksand:wght@500;600;700&family=Caveat:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-scene="door">
+  <!-- Persistent Atmospheric Sky Background -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sky-gradient sky-door"></div>
+    <div class="sky-gradient sky-welcome"></div>
+    <div class="sky-gradient sky-celebrate"></div>
+    <div class="sky-gradient sky-pastel"></div>
+    <div class="sky-gradient sky-memories"></div>
+    <div class="sky-gradient sky-wishes"></div>
+    <div class="sky-gradient sky-finale"></div>
+    <div class="sun-rays"></div>
+    <div id="starField" class="star-field"></div>
+    <div id="cloudLayer" class="cloud-layer"></div>
+    <div id="ambientSparkles" class="ambient-sparkles"></div>
+    <div id="floatingHearts" class="floating-hearts"></div>
+  </div>
+
+  <!-- Wish Dim Overlay (for candle blowout moment) -->
+  <div id="wishDimOverlay" class="wish-dim-overlay" aria-hidden="true"></div>
+
+  <!-- Fullscreen Confetti Canvas & Magical Light Burst -->
+  <canvas id="confettiCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+  <div id="lightBurst" class="light-burst" aria-hidden="true"></div>
+
+  <main class="stage">
+    <!-- ======================================================
+         SCENE 0: ENTRY GATE — PASSCODE LOCK + ANYWHERE DOOR
+         ====================================================== -->
+    <section id="scene-0" class="scene scene-door is-active" aria-label="Passcode Entry Gate">
+      <div class="gate-layout">
+        <!-- 3D Pink Anywhere Door with Glowing Heart/Bell Padlock -->
+        <div class="door-stage">
+          <div class="door-halo" aria-hidden="true"></div>
+          <div class="door-cloud door-cloud-left" aria-hidden="true"></div>
+          <div class="door-cloud door-cloud-right" aria-hidden="true"></div>
+
+          <div id="doorPadlock" class="padlock-badge" aria-hidden="true">
+            <div class="padlock-shackle"></div>
+            <div class="padlock-body">
+              <span class="padlock-bell">🔔</span>
+              <span class="padlock-heart">♥</span>
+            </div>
+          </div>
+
+          <div class="anywhere-door-perspective">
+            <div id="anywhereDoorFrame" class="anywhere-door-frame">
+              <div class="door-arch-cap" aria-hidden="true"></div>
+              <div class="door-portal" aria-hidden="true">
+                <div class="portal-swirl"></div>
+                <div class="portal-glow-core"></div>
+                <span class="portal-welcome">Welcome, Bestie! ✨</span>
+              </div>
+
+              <div id="doorPanel" class="door-panel" role="presentation">
+                <div class="door-panel-bevel">
+                  <div class="door-panel-top"></div>
+                  <div class="door-panel-bottom"></div>
+                </div>
+                <span class="door-handle" aria-hidden="true">
+                  <span class="handle-ring"></span>
+                  <span class="handle-knob"></span>
+                </span>
+                <span class="door-shine" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+          <div class="door-step-shadow" aria-hidden="true"></div>
+        </div>
+
+        <!-- Passcode Keypad Card -->
+        <div id="passcodeCard" class="passcode-card glass-card">
+          <span class="mini-pill pink-pill">🔒 Locked for Pallavi</span>
+          <h1 id="doorTitle" class="passcode-title">ENTER PASSCODE</h1>
+          <p id="doorSubtitle" class="passcode-subtitle">Something special is waiting for you, Bestie</p>
+
+          <div id="passcodeDisplay" class="passcode-display" aria-label="Entered passcode digits">
+            <span class="digit-slot" data-slot="0"></span>
+            <span class="digit-slot" data-slot="1"></span>
+            <span class="digit-slot" data-slot="2"></span>
+            <span class="digit-slot" data-slot="3"></span>
+          </div>
+
+          <p id="passcodeHint" class="passcode-hint" role="status" aria-live="polite">
+            Enter the 4-digit birthday code
+          </p>
+
+          <div class="keypad-grid" role="group" aria-label="Numeric keypad">
+            <button type="button" class="key-btn" data-key="1">1</button>
+            <button type="button" class="key-btn" data-key="2">2</button>
+            <button type="button" class="key-btn" data-key="3">3</button>
+            <button type="button" class="key-btn" data-key="4">4</button>
+            <button type="button" class="key-btn" data-key="5">5</button>
+            <button type="button" class="key-btn" data-key="6">6</button>
+            <button type="button" class="key-btn" data-key="7">7</button>
+            <button type="button" class="key-btn" data-key="8">8</button>
+            <button type="button" class="key-btn" data-key="9">9</button>
+            <button type="button" class="key-btn key-clear" id="clearKeyBtn" aria-label="Clear passcode" title="Clear">C</button>
+            <button type="button" class="key-btn" data-key="0">0</button>
+            <button type="button" class="key-btn key-back" id="backKeyBtn" aria-label="Backspace" title="Backspace">×</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         PAGE 1: HOME / WELCOME (NO EXHIBITION GUIDE)
+         ====================================================== -->
+    <section id="scene-1" class="scene scene-welcome" aria-label="Welcome Pallavi">
+      <div class="floating-props" aria-hidden="true">
+        <div class="balloon-decor b-blue" style="--x: 6%; --delay: 0s; --dur: 10s;"></div>
+        <div class="balloon-decor b-pink" style="--x: 14%; --delay: 1.4s; --dur: 12s;"></div>
+        <div class="balloon-decor b-yellow" style="--x: 86%; --delay: 0.7s; --dur: 11s;"></div>
+        <div class="balloon-decor b-red" style="--x: 93%; --delay: 2.2s; --dur: 13s;"></div>
+
+        <div class="gift g-1">
+          <svg viewBox="0 0 80 80" width="72" height="72">
+            <rect x="12" y="34" width="56" height="38" rx="6" fill="#E60012" />
+            <rect x="8" y="24" width="64" height="14" rx="5" fill="#FF3B4E" />
+            <rect x="34" y="24" width="12" height="48" fill="#FFD400" />
+            <rect x="12" y="47" width="56" height="10" fill="#FFD400" />
+            <path d="M40 24 C28 10, 14 14, 24 24 Z" fill="#FFD400" />
+            <path d="M40 24 C52 10, 66 14, 56 24 Z" fill="#FFD400" />
+            <circle cx="40" cy="24" r="5" fill="#FFF3A1" />
+          </svg>
+        </div>
+        <div class="gift g-2">
+          <svg viewBox="0 0 80 80" width="66" height="66">
+            <rect x="14" y="34" width="52" height="38" rx="6" fill="#00A0E9" />
+            <rect x="10" y="24" width="60" height="14" rx="5" fill="#3CC2FF" />
+            <rect x="34" y="24" width="12" height="48" fill="#FFFFFF" />
+            <rect x="14" y="47" width="52" height="10" fill="#FFFFFF" />
+            <path d="M40 24 C27 11, 16 15, 25 24 Z" fill="#F48FB1" />
+            <path d="M40 24 C53 11, 64 15, 55 24 Z" fill="#F48FB1" />
+            <circle cx="40" cy="24" r="5" fill="#FFFFFF" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="welcome-wrap">
+        <div class="welcome-hero glass-card">
+          <div class="world-hero-wrap">
+            <div class="hero-orbit-ring" aria-hidden="true"></div>
+            <div class="hero-image-frame float-gentle">
+              <img id="welcomeHeroImg" class="img-doraemon-center" src="" alt="Doraemon welcoming Pallavi" />
+            </div>
+            <div class="bell-badge" aria-hidden="true">🔔</div>
+          </div>
+
+          <div class="world-copy">
+            <span class="mini-pill" id="welcomeMiniTag">From the 4D Pocket with Love</span>
+            <h1 class="display-title" id="welcomeHeadline">Happy Birthday, Pallavi!</h1>
+            <p class="story-text" id="welcomeSubline">A little magical world made just for my favorite Bestie.</p>
+            <div class="world-actions">
+              <button type="button" id="startSurpriseBtn" class="btn btn-primary">
+                <span id="welcomeCtaText">Start the Surprise →</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         PAGE 2: CAKE CUTTING
+         ====================================================== -->
+    <section id="scene-2" class="scene scene-celebrate" aria-label="Cake Cutting">
+      <div class="room-card glass-card celebrate-card">
+        <h2 id="cakeHeading" class="section-title">First things first — Make a wish!</h2>
+        <p id="cakeSubtitle" class="story-text">Tap each candle or use the button below to blow them out.</p>
+
+        <div id="cakeStage" class="cake-stage">
+          <div id="cakeAssembly" class="cake-assembly">
+            <div id="candlesRow" class="candles-row" aria-label="Birthday candles"></div>
+
+            <div class="cake-body-wrap">
+              <div class="cake-slice-cut" aria-hidden="true">
+                <div class="cake-layer-top slice-top"></div>
+                <div class="cake-layer-mid slice-mid"></div>
+                <div class="cake-layer-bot slice-bot"></div>
+                <div class="cake-cherry">🍒</div>
+              </div>
+              <div class="cake-main-body">
+                <div class="cake-frosting-drip"></div>
+                <div class="cake-layer-top">
+                  <span class="cake-bell-sprinkle">🔔</span>
+                  <span class="cake-dot d1"></span>
+                  <span class="cake-dot d2"></span>
+                  <span class="cake-dot d3"></span>
+                  <span class="cake-dot d4"></span>
+                </div>
+                <div class="cake-layer-mid"></div>
+                <div class="cake-layer-bot">
+                  <span class="cake-heart-badge">Pallavi</span>
+                </div>
+              </div>
+              <div class="cake-plate"></div>
+              <div class="cake-knife" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <button type="button" id="afterCutBanner" class="after-cut-banner hidden">
+            <span id="afterCutText">Happy Birthday, Pallavi! Tap anywhere to continue</span>
+            <span aria-hidden="true">✨</span>
+          </button>
+        </div>
+
+        <div class="room-actions">
+          <button type="button" id="blowCandlesBtn" class="btn btn-door">
+            <span aria-hidden="true">🌬️</span>
+            <span id="blowBtnText">Close your eyes &amp; blow the candle</span>
+          </button>
+          <button type="button" id="cutCakeBtn" class="btn btn-finale hidden">
+            <span aria-hidden="true">🔪</span>
+            <span id="cutBtnText">Cut the cake!</span>
+          </button>
+          <button type="button" id="cakeNextBtn" class="btn btn-primary">
+            <span>Continue →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         PAGE 3: POP THE 5 BALLOONS!
+         ====================================================== -->
+    <section id="scene-3" class="scene scene-celebrate" aria-label="Pop the 5 Balloons">
+      <div class="room-card glass-card celebrate-card">
+        <h2 class="section-title">Pop the 5 Balloons!</h2>
+        <p class="story-text">Each balloon hides a reason why you're the best, Pallavi. Tap all 5 to pop them!</p>
+
+        <div id="balloonArena" class="balloon-arena"></div>
+        <div id="revealedReasons" class="revealed-reasons"></div>
+
+        <div class="room-actions">
+          <button type="button" id="balloonsNextBtn" class="btn btn-primary">
+            <span>Next →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         PAGE 4: FRIENDSHIP BAND
+         ====================================================== -->
+    <section id="scene-4" class="scene scene-band" aria-label="The Friendship Band">
+      <div class="room-card glass-card">
+        <h2 id="bandHeading" class="section-title">First, your friendship band.</h2>
+        <p id="bandText" class="story-text">This one was made for you, Bestie. Tap the button to tie it on.</p>
+
+        <div id="bandStage" class="band-stage">
+          <svg id="bandSvg" class="band-svg" viewBox="0 0 640 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <filter id="bandShadow" x="-10%" y="-20%" width="120%" height="150%">
+                <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#16324F" flood-opacity="0.16" />
+              </filter>
+            </defs>
+            <g filter="url(#bandShadow)" class="band-group">
+              <path id="bandWaveBack" class="band-wave-back" d="M 20 112 Q 160 66, 320 104 T 620 96" fill="none" stroke="#7AD7FF" stroke-width="24" stroke-linecap="round" />
+              <path id="bandWaveMain" class="band-wave-main" d="M 20 112 Q 160 66, 320 104 T 620 96" fill="none" stroke="#00A0E9" stroke-width="18" stroke-linecap="round" />
+              <path id="bandWaveStitch" class="band-wave-stitch" d="M 20 112 Q 160 66, 320 104 T 620 96" fill="none" stroke="#FFD400" stroke-width="6" stroke-dasharray="14 14" stroke-linecap="round" />
+
+              <g class="band-bow" transform="translate(320, 102)">
+                <path id="bowLoopLeft" d="M0 0 C -38 -42, -74 -12, -46 18 C -24 28, -8 12, 0 0 Z" fill="#00A0E9" stroke="#FFFFFF" stroke-width="3" />
+                <path id="bowLoopRight" d="M0 0 C 38 -42, 74 -12, 46 18 C 24 28, 8 12, 0 0 Z" fill="#00A0E9" stroke="#FFFFFF" stroke-width="3" />
+                <path id="bowTailLeft" d="M-4 8 C -22 36, -34 52, -42 68" fill="none" stroke="#7AD7FF" stroke-width="10" stroke-linecap="round" />
+                <path id="bowTailRight" d="M4 8 C 22 36, 34 52, 42 68" fill="none" stroke="#7AD7FF" stroke-width="10" stroke-linecap="round" />
+                <circle cx="0" cy="4" r="18" fill="#FFD400" stroke="#FFF8C4" stroke-width="3" />
+                <rect x="-16" y="-2" width="32" height="5" rx="2.5" fill="#F5A623" />
+                <circle cx="0" cy="10" r="4" fill="#8C5200" />
+                <line x1="0" y1="13" x2="0" y2="21" stroke="#8C5200" stroke-width="2.5" stroke-linecap="round" />
+              </g>
+            </g>
+          </svg>
+          <span class="band-sparkle bs-1" aria-hidden="true">✨</span>
+          <span class="band-sparkle bs-2" aria-hidden="true">💛</span>
+          <span class="band-sparkle bs-3" aria-hidden="true">✦</span>
+        </div>
+
+        <div class="swatch-row" role="group" aria-label="Choose friendship band color">
+          <span class="swatch-label">Pick a color:</span>
+          <div id="bandSwatches" class="swatch-dots"></div>
+        </div>
+
+        <p id="bandTiedMsg" class="band-tied-msg hidden"></p>
+
+        <div class="room-actions">
+          <button type="button" id="tieBandBtn" class="btn btn-door">
+            <span aria-hidden="true">🎀</span>
+            <span id="tieBandLabel">Tie it on</span>
+          </button>
+          <button type="button" id="bandNextBtn" class="btn btn-primary">
+            <span>Next →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         PAGE 5: PHOTO PUZZLE (3x3 SWAP PUZZLE)
+         ====================================================== -->
+    <section id="scene-5" class="scene scene-puzzle" aria-label="Photo Puzzle">
+      <div class="room-card glass-card">
+        <h2 id="puzzleHeading" class="section-title">Put our favourite moment together.</h2>
+        <p id="puzzleSubtitle" class="story-text">Tap two pieces to swap them, or drag one where you want it.</p>
+
+        <div class="puzzle-stats">
+          <div class="stat-pill"><span>Moves:</span> <strong id="puzzleMoves">0</strong></div>
+          <div class="stat-pill"><span>Time:</span> <strong id="puzzleTimer">0:00</strong></div>
+        </div>
+
+        <div class="puzzle-board-wrap">
+          <div id="puzzleBoard" class="puzzle-board" aria-label="3 by 3 photo puzzle board"></div>
+        </div>
+
+        <p id="puzzleSolvedMsg" class="band-tied-msg hidden"></p>
+
+        <div class="room-actions">
+          <button type="button" id="puzzleNextBtn" class="btn btn-primary">
+            <span>Next →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         PAGE 6: BESTIE PHOTO WALL (CLOTHESLINE + FLIP POLAROIDS)
+         ====================================================== -->
+    <section id="scene-6" class="scene scene-memories" aria-label="Bestie Photo Wall">
+      <div class="memories-board gingham-border">
+        <div id="memoriesBanner" class="cutout-banner" aria-label="Bestie"></div>
+
+        <div class="clothesline-wrap">
+          <div class="clothesline-rope" aria-hidden="true"></div>
+          <div id="clotheslineGrid" class="clothesline-grid"></div>
+        </div>
+
+        <div class="polaroid-gallery-section">
+          <div class="gallery-head">
+            <h3 id="galleryHeading" class="gallery-title">My Favourite Pictures of You</h3>
+            <p id="galleryHint" class="gallery-hint">Tap a Polaroid to flip it, or swipe left/right to browse.</p>
+          </div>
+
+          <div class="polaroid-deck-controls">
+            <button type="button" id="polaroidPrevBtn" class="circle-nav-btn" aria-label="Previous photo">←</button>
+            <div id="polaroidDeck" class="polaroid-deck" tabindex="0" aria-label="Swipeable Polaroid card deck"></div>
+            <button type="button" id="polaroidNextBtn" class="circle-nav-btn" aria-label="Next photo">→</button>
+          </div>
+
+          <div id="polaroidCounter" class="polaroid-counter">1 / 5</div>
+        </div>
+
+        <div class="room-actions">
+          <button type="button" id="memoriesNextBtn" class="btn btn-primary">
+            <span>Next →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         PAGE 7: DORAEMON & FRIENDS WISHES (ONE BY ONE)
+         ====================================================== -->
+    <section id="scene-7" class="scene scene-wishes" aria-label="Birthday wishes from Doraemon and friends">
+      <div class="wishes-container">
+        <div class="wishes-header">
+          <h2 class="section-title" id="wishesTitle">Your Friends Have a Wish!</h2>
+        </div>
+
+        <div id="wishSpotlight" class="wish-spotlight glass-card">
+          <div class="wish-visual-col">
+            <div class="character-aura" aria-hidden="true"></div>
+            <div class="character-frame float-slow">
+              <img id="wishCharImg" src="" alt="" />
+            </div>
+            <div id="wishBadge" class="character-badge">Doraemon</div>
+          </div>
+
+          <div class="wish-text-col">
+            <div class="wish-meta">
+              <span id="wishCounter" class="wish-counter">Friend 1 of 7</span>
+              <span id="wishRole" class="wish-role">The Future Cat</span>
+            </div>
+            <h3 id="wishCharName" class="wish-name">Doraemon</h3>
+            <blockquote id="wishQuote" class="wish-quote"></blockquote>
+            <p id="wishSignoff" class="wish-signoff"></p>
+
+            <div class="wish-controls">
+              <button type="button" id="prevFriendBtn" class="btn btn-secondary">
+                <span aria-hidden="true">←</span>
+                <span>Previous</span>
+              </button>
+              <button type="button" id="nextFriendBtn" class="btn btn-primary">
+                <span>Next Friend →</span>
+              </button>
+              <button type="button" id="viewAllBtn" class="btn btn-finale hidden">
+                <span>Continue →</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="wish-nav-footer">
+          <div id="wishDots" class="indicator-dots" role="tablist" aria-label="Choose a friend"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         PAGE 8: GRAND FINALE & INTERACTIVE ENVELOPE NOTE
+         ====================================================== -->
+    <section id="scene-8" class="scene scene-finale" aria-label="A Special Note For You">
+      <div class="finale-balloons" aria-hidden="true">
+        <div class="balloon-decor b-pink" style="--x: 6%; --delay: 0s; --dur: 10s;"></div>
+        <div class="balloon-decor b-yellow" style="--x: 15%; --delay: 1.5s; --dur: 12s;"></div>
+        <div class="balloon-decor b-blue" style="--x: 86%; --delay: 0.5s; --dur: 11s;"></div>
+        <div class="balloon-decor b-red" style="--x: 94%; --delay: 2s; --dur: 9.5s;"></div>
+      </div>
+
+      <div id="finaleTrails" class="finale-trails" aria-hidden="true"></div>
+
+      <div class="finale-content">
+        <h1 class="finale-headline" id="finaleHeadline">A Special Note For You! 🤍</h1>
+
+        <div class="finale-split">
+          <div id="finaleFrame" class="finale-photo-frame keepsake-polaroid">
+            <span class="corner-ribbon ribbon-tl" aria-hidden="true">✨</span>
+            <span class="corner-ribbon ribbon-tr" aria-hidden="true">💛</span>
+            <span class="corner-ribbon ribbon-bl" aria-hidden="true">🤍</span>
+            <span class="corner-ribbon ribbon-br" aria-hidden="true">🥹</span>
+            <div class="finale-img-wrap">
+              <img id="finaleGroupImg" src="" alt="A special keepsake photo of Pallavi" />
+            </div>
+          </div>
+
+          <!-- Interactive Pastel Envelope wrapping the Letter -->
+          <div class="envelope-stage">
+            <button type="button" id="envelopeSealBtn" class="envelope-cover" aria-expanded="false" aria-label="Open your special letter">
+              <span class="envelope-flap" aria-hidden="true"></span>
+              <span class="envelope-body" aria-hidden="true">
+                <span class="envelope-seal">🔔</span>
+                <span class="envelope-prompt">Tap to open your note 🥹✨</span>
+              </span>
+            </button>
+
+            <article id="letterCard" class="letter-card glass-card is-sealed">
+              <div class="letter-head-row">
+                <span class="mini-pill pink-pill">🤍 Just for You</span>
+                <button type="button" id="readAllBtn" class="read-all-link">Read all</button>
+              </div>
+              <h2 id="letterTitle" class="letter-title">A Little Note for My Bestie</h2>
+              <div id="letterBody" class="letter-body"></div>
+              <p id="letterSignoff" class="letter-signoff"></p>
+
+              <div class="hug-row">
+                <button type="button" id="virtualHugBtn" class="btn btn-door hug-btn">
+                  <span id="hugBtnLabel">Send a virtual hug 🫂</span>
+                </button>
+                <p id="hugResponseMsg" class="hug-popup hidden" role="status" aria-live="polite"></p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
